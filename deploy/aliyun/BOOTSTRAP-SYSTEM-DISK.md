@@ -32,3 +32,9 @@ Node 从 `nodejs.org` 的 `latest-v24.x` 官方发布清单选取并校验 SHA-2
 7. 网页通过后再改小程序 API 地址、配置合法 request/downloadFile 域名、上传和真机验收。真实微信身份所需 AppSecret、正式码与审核发布仍单独处理。
 
 本脚本没有执行远程部署，不是升级/覆盖工具。升级应审阅新提交、先备份并生成新 release，确认迁移和回退再切换；不要用首次安装脚本覆盖运行实例。
+
+## 命令助手中的一次性合成课程初始化
+
+自有合成课程部署经授权后，可使用 `tools/initialize-aliyun-showcase.mjs --confirm-synthetic --recipient-key <RSA公钥绝对路径> --handoff-file <全新私有文件>`，由命令助手以既有私有环境启动；不在命令参数、输出或历史中填入口令。公钥要求 RSA ≥3072 位；私钥只留在操作员本机。此工具仅接受 `showcase`、`trusted-local-proxy`、`https://bsrski.cn` 和回环4175，拒绝已有库或已有交接文件，不能用于 candidate 或真实人员账号。
+
+加密交接文件在数据库创建前独占写入0600并落盘，包含六个虚构角色的最终密码及仅供中断恢复的初始密码。使用随机 AES-256-GCM，AES密钥用 RSA-OAEP/SHA-256 包裹。解密时各二进制字段按base64读取，AAD为 `Buffer.from(JSON.stringify(envelope.metadata))`；不得改动metadata。工具输出只有成功状态、数量及SPKI公钥SHA-256指纹。失败保留交接文件/数据库供私下检查，退出非零，不自动覆盖、重置或继续启动服务。必须确认工具完整成功后才开放服务；以数据目录所有者运行，若使用root则需在启动前核验并调整生成数据的所有权。解密后的账号资料只保存至受控、Git忽略的本机私有目录。
