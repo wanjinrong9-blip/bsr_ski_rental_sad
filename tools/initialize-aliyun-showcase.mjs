@@ -150,7 +150,7 @@ function options(args){
   if(!result.recipientKey||!result.handoffFile)reject('COURSE_ARGUMENT_INVALID');
   return result;
 }
-if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+if(process.argv[1]&&realpathSync.native(resolve(process.argv[1]))===realpathSync.native(fileURLToPath(import.meta.url))){
   try{process.stdout.write(JSON.stringify(initializeAliyunShowcase(options(process.argv.slice(2))))+'\n');}
   catch(error){
     // Never echo raw crypto/SQLite errors, arguments, environment or credential data.

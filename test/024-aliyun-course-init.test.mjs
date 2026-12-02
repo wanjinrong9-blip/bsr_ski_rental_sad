@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {constants,createDecipheriv,generateKeyPairSync,privateDecrypt,randomBytes} from 'node:crypto';
-import {existsSync,lstatSync,mkdtempSync,mkdirSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
+import {existsSync,lstatSync,mkdtempSync,mkdirSync,readFileSync,rmSync,symlinkSync,writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join,resolve} from 'node:path';
 import {spawnSync} from 'node:child_process';
@@ -98,4 +98,16 @@ test('handoff authentication rejects modified ciphertext and public metadata',()
   assert.throws(()=>decrypt(modified));
   envelope.metadata.origin='https://attacker.example';
   assert.throws(()=>decrypt(envelope));
+}));
+
+test('the CLI also initializes through a current-release directory link',()=>fixture(input=>{
+  const linked=join(input.dir,'current-release');
+  symlinkSync(resolve(import.meta.dirname,'..'),linked,process.platform==='win32'?'junction':'dir');
+  const run=spawnSync(process.execPath,[join(linked,'tools','initialize-aliyun-showcase.mjs'),
+    '--confirm-synthetic','--recipient-key',input.recipientKey,'--handoff-file',input.handoffFile],
+    {env:{...process.env,...input.env},encoding:'utf8'});
+  assert.equal(run.status,0,run.stderr);
+  assert.equal(JSON.parse(run.stdout).accountCount,6);
+  assert.equal(existsSync(input.env.BSR_DB_PATH),true);
+  assert.equal(existsSync(input.handoffFile),true);
 }));
