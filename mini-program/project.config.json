@@ -1,5 +1,5 @@
 {
-  "description": "BSR 0.1.3 顾客账号体验；修复首页登录引导和连接重试，微信真机域名配置另验",
+  "description": "BSR 0.1.4 正式域名 bsrski.cn；网页与小程序共用库存及订单，课程模拟交易",
   "miniprogramRoot": "./",
   "projectname": "WJR同学的BSR系统分析设计作业",
   "appid": "wx51ce51fc873371a6",
