@@ -423,9 +423,15 @@ function render(){
   if(isManaged()&&state.route==='users')$('#app').querySelector('section.card.pad')?.classList.add('candidate-users');
   const toastEl=$('#toast');if(toastEl)toastEl.classList.add('toast');
   damageUI.hydrate();
+  if(location.hostname==='bsrski.cn'||location.hostname==='www.bsrski.cn'){
+    const filing=document.createElement('footer');filing.className='website-filing';
+    const link=document.createElement('a');link.href='https://beian.miit.gov.cn/';
+    link.target='_blank';link.rel='noopener noreferrer';link.textContent='湘ICP备2026056763号-2';
+    filing.append(link);$('#app').append(filing);
+  }
   if(state.boot?.temporaryPreview){
     const note=document.createElement('aside');note.className='temporary-preview-note';note.setAttribute('role','note');
-    note.textContent='临时课程演示 · 免费额度有限，首次访问可能较慢；重新部署或平台回收后，演示记录可能重置。请勿填写真实资料。正式域名 bsrski.cn 待网站备案通过后切换；小程序尚未发布。';
+    note.textContent='临时课程演示 · 免费额度有限，重新部署或平台回收可能重置记录，请勿填写真实资料。bsrski.cn 网站备案已通过，阿里云正式地址正在部署验收；小程序发布状态以微信平台为准。';
     $('#app').prepend(note);
   }
 }
